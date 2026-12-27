@@ -81,15 +81,16 @@
         ],
         "openingHoursSpecification": [
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "12:00", "closes": "13:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "18:00", "closes": "19:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:00", "closes": "19:30" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "06:30", "closes": "07:30" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "12:00", "closes": "13:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "17:00", "closes": "19:30" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "12:00", "closes": "13:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "18:00", "closes": "19:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "18:00", "closes": "19:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "17:00", "closes": "19:30" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "06:30", "closes": "07:30" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "12:00", "closes": "13:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "17:00", "closes": "19:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "18:00", "closes": "19:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "18:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "08:00" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "11:30" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "10:00" }
         ]
@@ -582,7 +583,7 @@
         /* ── Schedule ── */
         .timetable {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             overflow: hidden;
@@ -789,9 +790,9 @@
 
         /* ── Responsive ── */
         @media (max-width: 960px) {
-            .timetable { grid-template-columns: repeat(3, 1fr); }
-            .day:nth-child(4) { border-left: 0; }
-            .day:nth-child(n+4) { border-top: 1px solid var(--line); }
+            .timetable { grid-template-columns: repeat(4, 1fr); }
+            .day:nth-child(5) { border-left: 0; }
+            .day:nth-child(n+5) { border-top: 1px solid var(--line); }
         }
 
         @media (max-width: 800px) {
@@ -831,7 +832,7 @@
         @media (max-width: 600px) {
             .class-list { grid-template-columns: 1fr; }
             .timetable { grid-template-columns: 1fr; }
-            .day + .day, .day:nth-child(n+4) { border-left: 0; border-top: 1px solid var(--line); }
+            .day + .day, .day:nth-child(n+5) { border-left: 0; border-top: 1px solid var(--line); }
             .contact-list li { grid-template-columns: 1fr; gap: 2px; }
             .hero .btn, .card .btn { flex: 1; }
             .brand, .brand span { letter-spacing: 0.14em; }
@@ -945,7 +946,7 @@
                 <div class="class-item">
                     <img src="assets/gallery/class-circle-800.webp" srcset="assets/gallery/class-circle-800.webp 800w, assets/gallery/class-circle-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 450px" width="800" height="600" loading="lazy" decoding="async" alt="Kids sitting together on the mats during a class at Flow">
                     <h3><i class="dot kids"></i>Kids</h3>
-                    <p>Tuesday and Thursday, 17:00–18:00.</p>
+                    <p>Monday, Wednesday and Friday, 17:00–18:00.</p>
                 </div>
                 <div class="class-item">
                     <img src="assets/gallery/drilling-800.webp" srcset="assets/gallery/drilling-800.webp 800w, assets/gallery/drilling-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 450px" width="800" height="600" loading="lazy" decoding="async" alt="Flow members drilling techniques in pairs on the mats">
@@ -970,29 +971,33 @@
                 <div class="day" data-day="1">
                     <div class="day-head"><h3>Mon</h3><span class="today-badge">Today</span></div>
                     <div class="slot"><i class="dot"></i><time>12:00 – 13:00</time><b>No-Gi</b></div>
+                    <div class="slot"><i class="dot kids"></i><time>17:00 – 18:00</time><b>Kids No-Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>18:00 – 19:30</time><b>No-Gi</b></div>
                 </div>
                 <div class="day" data-day="2">
                     <div class="day-head"><h3>Tue</h3><span class="today-badge">Today</span></div>
                     <div class="slot"><i class="dot"></i><time>06:30 – 07:30</time><b>No-Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>12:00 – 13:00</time><b>No-Gi</b></div>
-                    <div class="slot"><i class="dot kids"></i><time>17:00 – 18:00</time><b>Kids No-Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>18:00 – 19:30</time><b>No-Gi</b></div>
                 </div>
                 <div class="day" data-day="3">
                     <div class="day-head"><h3>Wed</h3><span class="today-badge">Today</span></div>
-                    <div class="slot"><i class="dot"></i><time>12:00 – 13:00</time><b>No-Gi</b></div>
+                    <div class="slot"><i class="dot kids"></i><time>17:00 – 18:00</time><b>Kids No-Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>18:00 – 19:30</time><b>No-Gi</b></div>
                 </div>
                 <div class="day" data-day="4">
                     <div class="day-head"><h3>Thu</h3><span class="today-badge">Today</span></div>
                     <div class="slot"><i class="dot"></i><time>06:30 – 07:30</time><b>No-Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>12:00 – 13:00</time><b>No-Gi</b></div>
-                    <div class="slot"><i class="dot kids"></i><time>17:00 – 18:00</time><b>Kids No-Gi / Gi</b></div>
                     <div class="slot"><i class="dot"></i><time>18:00 – 19:30</time><b>No-Gi / Gi</b></div>
+                </div>
+                <div class="day" data-day="5">
+                    <div class="day-head"><h3>Fri</h3><span class="today-badge">Today</span></div>
+                    <div class="slot"><i class="dot kids"></i><time>17:00 – 18:00</time><b>Kids No-Gi / Gi</b></div>
                 </div>
                 <div class="day" data-day="6">
                     <div class="day-head"><h3>Sat</h3><span class="today-badge">Today</span></div>
+                    <div class="slot"><i class="dot"></i><time>07:00 – 08:00</time><b>No-Gi</b></div>
                     <div class="slot"><i class="dot comp"></i><time>10:00 – 11:30</time><b>Comp Class</b></div>
                 </div>
                 <div class="day" data-day="0">
